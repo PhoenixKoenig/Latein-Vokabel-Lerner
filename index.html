@@ -805,9 +805,14 @@
             }
 
 
-            // Vokabeln laden
+            // Prüfen, ob der ausgewählte Wortschatz existiert
+			if (!vokabeln[wortschatz]) {
+    			alert("Dieser Wortschatz ist noch nicht verfügbar.");
+    			return;
+			}
 
-            warteschlange = [...vokabeln[wortschatz]];
+// Vokabeln laden
+warteschlange = [...vokabeln[wortschatz]];
 
 
             // Reihenfolge zufällig mischen
