@@ -174,6 +174,48 @@
     		opacity: 0.8;
     		z-index: 1000;
 		}
+        
+        #wortsuche {
+    max-width: 600px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+#suchfeld {
+    width: 90%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 2px solid #7777cc;
+    box-sizing: border-box;
+}
+
+#suchvorschlaege {
+    width: 90%;
+    margin: auto;
+    text-align: left;
+}
+
+.suchvorschlag {
+    background: #25255e;
+    padding: 12px;
+    border: 1px solid #555599;
+    cursor: pointer;
+    border-radius: 6px;
+    margin-top: 4px;
+}
+
+.suchvorschlag:hover {
+    background: #41418a;
+}
+
+#suchergebnis {
+    margin-top: 15px;
+    padding: 15px;
+    background: #25255e;
+    border-radius: 10px;
+    display: none;
+}
 
     </style>
 </head>
@@ -222,7 +264,7 @@
     <div id="website" style="display: none;">
 
 		<div id="versionsnummer">
-    		Beta 1.4
+    		Beta 1.5
 		</div>
 
         <h1>Latinam Stude!</h1>
@@ -521,7 +563,20 @@
 
     </div>
 
+	<div id="wortsuche">
+    <h2>Vokabelsuche</h2>
 
+    <input
+        type="text"
+        id="suchfeld"
+        placeholder="Latein oder Deutsch eingeben..."
+        autocomplete="off"
+    >
+
+    <div id="suchvorschlaege"></div>
+
+    <div id="suchergebnis"></div>
+	</div>
 
     <!-- ===================================
          JAVASCRIPT
@@ -2521,6 +2576,75 @@ warteschlange = [...vokabeln[wortschatz]];
                 "flex";
 
         }
+        
+        const suchfeld = document.getElementById("suchfeld");
+const suchvorschlaege = document.getElementById("suchvorschlaege");
+const suchergebnis = document.getElementById("suchergebnis");
+
+function vokabelSuche() {
+    const suchtext = suchfeld.value.trim().toLowerCase();
+
+    suchvorschlaege.innerHTML = "";
+    suchergebnis.style.display = "none";
+
+    if (suchtext.length === 0) return;
+
+    let treffer = [];
+
+    for (const [wortschatz, vokabelListe] of Object.entries(vokabeln)) {
+        vokabelListe.forEach(vokabel => {
+            const latein = vokabel.latein.toLowerCase();
+            const deutsch = vokabel.deutsch.toLowerCase();
+
+            if (
+                latein.includes(suchtext) ||
+                deutsch.includes(suchtext)
+            ) {
+                treffer.push({
+                    latein: vokabel.latein,
+                    deutsch: vokabel.deutsch,
+                    wortschatz: wortschatz
+                });
+            }
+        });
+    }
+
+    treffer = treffer.slice(0, 15);
+
+    if (treffer.length === 0) {
+        suchvorschlaege.innerHTML =
+            "<p>Keine passenden Vokabeln gefunden.</p>";
+        return;
+    }
+
+    treffer.forEach(vokabel => {
+        const vorschlag = document.createElement("div");
+
+        vorschlag.className = "suchvorschlag";
+
+        vorschlag.innerHTML = `
+            <strong>${vokabel.latein}</strong>
+            – ${vokabel.deutsch}
+            <br>
+            <small>${vokabel.wortschatz}</small>
+        `;
+
+        vorschlag.addEventListener("click", () => {
+            suchergebnis.innerHTML = `
+                <h3>${vokabel.latein}</h3>
+                <p>${vokabel.deutsch}</p>
+                <p>Wortschatz: ${vokabel.wortschatz}</p>
+            `;
+
+            suchergebnis.style.display = "block";
+            suchvorschlaege.innerHTML = "";
+        });
+
+        suchvorschlaege.appendChild(vorschlag);
+    });
+}
+
+suchfeld.addEventListener("input", vokabelSuche);
 
 
     </script>
