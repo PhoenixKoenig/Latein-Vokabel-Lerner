@@ -217,6 +217,25 @@
     display: none;
 }
 
+#wortsuche h2 {
+    margin-top: 35px;
+}
+
+#suchfeld {
+    background-color: black;
+    color: white;
+    width: 90%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 2px solid #7777cc;
+    box-sizing: border-box;
+}
+
+#suchfeld::placeholder {
+    color: #aaaaaa;
+}
+
     </style>
 </head>
 
@@ -264,7 +283,7 @@
     <div id="website" style="display: none;">
 
 		<div id="versionsnummer">
-    		Beta 1.5
+    		Beta 1.5.1
 		</div>
 
         <h1>Latinam Stude!</h1>
@@ -561,9 +580,7 @@
 
         </div>
 
-    </div>
-
-	<div id="wortsuche">
+			<div id="wortsuche">
     <h2>Vokabelsuche</h2>
 
     <input
@@ -577,6 +594,10 @@
 
     <div id="suchergebnis"></div>
 	</div>
+
+    </div>
+
+
 
     <!-- ===================================
          JAVASCRIPT
